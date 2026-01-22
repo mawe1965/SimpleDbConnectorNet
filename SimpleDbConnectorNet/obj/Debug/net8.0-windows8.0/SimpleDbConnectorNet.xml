@@ -1,0 +1,387 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+SimpleDbConnectorNet
+</name>
+</assembly>
+<members>
+<member name="T:Weers.Maarten.DbTools.My.Resources.Resources">
+<summary>
+  A strongly-typed resource class, for looking up localized strings, etc.
+</summary>
+</member>
+<member name="P:Weers.Maarten.DbTools.My.Resources.Resources.ResourceManager">
+<summary>
+  Returns the cached ResourceManager instance used by this class.
+</summary>
+</member>
+<member name="P:Weers.Maarten.DbTools.My.Resources.Resources.Culture">
+<summary>
+  Overrides the current thread's CurrentUICulture property for all
+  resource lookups using this strongly typed resource class.
+</summary>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbAppendableMultiColumnReader.ConnectionType">
+ <summary>Sets or Gets the connection type to be used for the database connection</summary>
+ <remarks>A valid connection enum has to be set before the ReadFromDataBase()</remarks>
+ <returns>A DBMultiColReader.ConnectionConstants representing the connection type Enum</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbAppendableMultiColumnReader.SqlString">
+ <summary>Sets or Gets a string containing a SQL select statement</summary>
+ <remarks>A valid SQL string has to be set before the ReadFromDataBase() is executed</remarks>
+ <returns>A System.String representing a SQL select statement</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbAppendableMultiColumnReader.ConnectionString">
+ <summary>Sets or Gets a string containing OLEDB SQL or ODBC connection information</summary>
+ <remarks>A valid connection string has to be set before the ReadFromDataBase() is executed</remarks>
+ <returns>A System.String representing the OLEDB connection string</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbAppendableMultiColumnReader.ReadSuccess">
+ <summary>Gets Success of any action in this class</summary>
+ <remarks>A message box will be displayed when a action is not successful</remarks>
+ <returns>A System.Boolean representing if action successful or not</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbAppendableMultiColumnReader.DataTable">
+ <summary>Gets data table with results of read action in this class</summary>
+ <remarks>ReadFromDataBase() must be executed first</remarks>
+ <returns>A System.Data.DataTable representing result table</returns>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbAppendableMultiColumnReader.ReadFromDataBase(Microsoft.VisualBasic.Collection)">
+ <summary>Reads table from database specified by SqlString and optional parameters</summary>
+ <remarks>The table is available as ResultCollection and as DataTable</remarks>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbAppendableMultiColumnReader.ResultCollection">
+ <summary>Gets Collection with results from ReadFromDataBase()</summary>
+ <remarks>ReadFromDataBase() must be executed first</remarks>
+ <returns>A collection of collections of row data</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbAppendableMultiColumnReader.ResultStringCollection">
+ <summary>Gets Collection with results from ReadFromDataBase()</summary>
+ <remarks>ReadFromDataBase() must be executed first</remarks>
+ <returns>A collection (rows) of collections (fields) of field strings</returns>
+</member>
+<member name="T:Weers.Maarten.DbTools.DbConnector">
+ <summary>
+ Class DbConnector Reads the data defined in the SqlString Property from the Database.
+ The data is available trough the data table property and bound to the BindingSource property.
+ The UpdateDataToDatabase method updates changes to the data table (trough the BindingSource or direct) to the database
+ When using a JOIN Query in the SqlString Property, you can not use the UpdateDataToDatabase Method.
+ You can however use the SqlStringUpdateTable property to specify a single table query to update.
+ This table must match the main table in the JOIN query
+ A number of filter options are available to filter the data in the binding source.
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:Weers.Maarten.DbTools.DbConnector._BindingSource">
+ <summary>Public bindings source bound to data table in this class</summary>
+ <remarks>This bindings source binds the objects in your project to the data table in this class</remarks>
+</member>
+<member name="F:Weers.Maarten.DbTools.DbConnector.DataTable">
+ <summary>Public Data table</summary>
+ <remarks>Data table contains data according ConnectionString() after GetData()</remarks>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbConnector.ConnectionType">
+ <summary>Sets or Gets the connection type to be used for the database connection</summary>
+ <remarks>A valid connection enum has to be set before the GetData()</remarks>
+ <returns>A DbConnector.ConnectionConstants representing the connection type Enum</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbConnector.CollectionOfFilterLevels">
+ <summary>
+ Collection of all filter levels currently defined
+ </summary>
+ <returns></returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbConnector.CurrentFilterLevel">
+<summary>Number of filters thats currently on the dataset</summary>
+ <remarks>Increases after OpenFilterDialog() and decreases after RemoveLastFilterLevel()</remarks>
+ <returns>A System.Integer representing the number of filters</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbConnector.Success">
+ <summary>Gets Success of any action in this class</summary>
+ <remarks>A message box will be displayed when a action is not successful</remarks>
+ <returns>A System.Boolean representing if action successful or not</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbConnector.ConnectionString">
+ <summary>Sets or Gets a string containing OLEDB connection information</summary>
+ <remarks>A valid connection string has to be set before the GetData()</remarks>
+ <returns>A System.String representing the OLEDB connection string</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbConnector.SqlString">
+ <summary>Sets or Gets a string containing a SQL select statement</summary>
+ <remarks>A valid SQL string has to be set before the GetData()</remarks>
+ <returns>A System.String representing a SQL select statement</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbConnector.SqlStringUpdateTable">
+ <summary>Sets or Gets a string containing a SQL select statement
+ This sq statement should be a select with all the fields from the main table in the "SqlString",
+ when this string contains a join query
+ </summary>
+ <remarks>A valid SQL string has to be set before the GetData()</remarks>
+ <returns>A System.String representing a SQL select statement</returns>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbConnector.GetData(Microsoft.VisualBasic.Collection)">
+ <summary>Creates data table, fills it with data from database and binds data table to binding source</summary>
+ <remarks>ConnectionString(), SqlString() have to be set with a valid string before using this Sub</remarks>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbConnector.UpdateToDatabase">
+ <summary>Creates a command builder and updates the database with changes made to the DataTable()</summary>
+ <remarks>GetData() must have been executed and select statement in stringing may not select from more then one database table</remarks>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbConnector.ReReadFromDatabase(System.Boolean)">
+ <summary>Rereads data from database and changes made to DataTable() are lost</summary>
+ <param name="ResetDataTable">Reset the data table (remove all current columns)</param>
+ <remarks>GetData() must have been executed</remarks>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbConnector.CancelEdit">
+ <summary>Cancels changes made to DataTable()</summary>
+ <remarks>GetData() must have been executed</remarks>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbConnector.OpenFilterDialog(System.Windows.Forms.Control)">
+ <summary>Shows filter dialog, add filter string to filter string collection and apply complete filter string to BindingSource()</summary>
+ <remarks>Data type and dialog type are determinant by control type. CurrentFilterLevel() is increased with 1</remarks>
+ <param name="BoundControl">A System.Windows.Forms.Control where filter field is got from control.tag and filter type is determinant by control type</param>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbConnector.OpenFilterDialogOnDataType(System.String)">
+ <summary>Shows filter dialog, add filter string to filter string collection and apply complete filter string to BindingSource()</summary>
+ <remarks>Data type and dialog type are mandatory by field name. CurrentFilterLevel() is increased with 1</remarks>
+ <param name="ColumnName">field to filter</param>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbConnector.RemoveLastFilterLevel">
+ <summary>Removes last filter string from filter string-collection and apply complete filter string to BindingSource()</summary>
+ <remarks>CurrentFilterLevel() is decreased with 1</remarks>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbConnector.RemoveFilterLevel(System.Int32)">
+ <summary>Removes  filter string from filter string-collection and apply complete filter string to BindingSource()</summary>
+ <remarks>CurrentFilterLevel() is decreased with 1</remarks>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbConnector.RemoveFilterLevel">
+ <summary>Removes filter string from filter string-collection and apply complete filter string to BindingSource()</summary>
+ <remarks>CurrentFilterLevel() is decreased with 1</remarks>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbConnector.ClearFilter">
+ <summary>Clears filter string-collection and removes filter from BindingSource()</summary>
+ <remarks>CurrentFilterLevel() is set to 0</remarks>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbConnector.SetFilter(System.String)">
+ <summary>Adds filter string to collection and applies filter from BindingSource()</summary>
+ <remarks>CurrentFilterLevel() is incremented</remarks>
+</member>
+<member name="E:Weers.Maarten.DbTools.DbConnector.DataPosOrDataChanged">
+ <summary>Public event DataPosOrDataChanged()</summary>
+ <remarks>Is raised when the data position changes are the fatalist changes or when data is reloaded, loaded, filtered etc.</remarks>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbExecuteSQL.ConnectionType">
+ <summary>Sets or Gets the connection type to be used for the database connection</summary>
+ <remarks>A valid connection enum has to be set before the ExecuteSql()</remarks>
+ <returns>A DbExecuteSQL.ConnectionConstants representing the connection type Enum</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbExecuteSQL.SqlString">
+ <summary>Sets or Gets a string containing a SQL statement to Execute</summary>
+ <remarks>A valid SQL string has to be set before the ExecuteSql() is executed</remarks>
+ <returns>A System.String representing a SQL statement</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbExecuteSQL.ConnectionString">
+ <summary>Sets or Gets a string containing OLEDB, SQL or ODBC connection information</summary>
+ <remarks>A valid connection string has to be set before the ExecuteSql()</remarks>
+ <returns>A System.String representing the OLEDB, SQL or ODBC connection string</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbExecuteSQL.Success">
+ <summary>Gets Success of any action in this class</summary>
+ <remarks>A message box will be displayed when a action is not successful</remarks>
+ <returns>A System.Boolean representing if action successful or not</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbExecuteSQL.NumberOfRowsAffected">
+ <summary>
+ Returns the number of rows that were affected by the ExecuteSql sub
+ </summary>
+ <value>-1 = not executed</value>
+ <returns>Integer</returns>
+ <remarks></remarks>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbExecuteSQL.ExecuteSql(Microsoft.VisualBasic.Collection)">
+ <summary>
+ Executes action against database, specified by SqlString and optional parameters
+ </summary>
+ <param name="ParamCollection">Collection with 2 fields array. Array(1) must be same type as db filed type.</param>
+ <remarks>Sql statement can not return data</remarks>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbFormFuctions.DBFFSuccess">
+ <summary>Gets Success of any action in this class</summary>
+ <remarks>A messagebox will be displayed when a action is not successfull</remarks>
+ <returns>A System.Boolean representing if action successful or not</returns>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbFormFuctions.DBFFBindFromControls(System.Object,System.Windows.Forms.BindingSource)">
+<summary>
+Binds controls in ControlsCollection Object to CollectionBindingSource
+</summary>
+ <remarks>
+ Control.tag property is used as datamember (table field)
+ </remarks>
+ <param name="ControlsCollection">Object that contains controls like a form or a panel</param>
+ <param name="CollectionBindinsSource">Bindingssource to bind the controls to</param>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbFormFuctions.DBFFCreateFormSqlString(System.Object,System.String,System.String)">
+<summary>
+Creates simple SQL Select statment from from controls in ControlsCollection object,
+with control.tag property as fieldname and ControlsCollection.tag property as tablename
+</summary>
+ <remarks>
+ Use sortfield to indicate wich field should be sorted ascending 
+ </remarks>
+ <param name="ControlsCollection">Object that contains controls like a form or a panel</param>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbMultiColumnReader.ConnectionType">
+ <summary>Sets or Gets the connection type to be used for the database connection</summary>
+ <remarks>A valid connection enum has to be set befor the ReadFromDataBase()</remarks>
+ <returns>A DBMultiColReader.ConnectionConstants representing the connection type Enum</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbMultiColumnReader.SqlString">
+ <summary>Sets or Gets a string contianing a SQL select statment</summary>
+ <remarks>A valid SQL string has to be set befor the ReadFromDataBase() is executed</remarks>
+ <returns>A System.String representing a SQL select statement</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbMultiColumnReader.ConnectionString">
+ <summary>Sets or Gets a string contianing OLEDB SQL or ODBC connection information</summary>
+ <remarks>A valid connection string has to be set befor the ReadFromDataBase() is executed</remarks>
+ <returns>A System.String reprsenting the OLEDB connection string</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbMultiColumnReader.ReadSuccess">
+ <summary>Gets Success of any action in this class</summary>
+ <remarks>A messagebox will be displayed when a action is not successfull</remarks>
+ <returns>A System.Boolean representing if action successful or not</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbMultiColumnReader.DataTable">
+ <summary>Gets datatable with results of read action in this class</summary>
+ <remarks>ReadFromDataBase() must be executed first</remarks>
+ <returns>A System.Data.DataTable representing result table</returns>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbMultiColumnReader.ReadFromDataBase(Microsoft.VisualBasic.Collection)">
+ <summary>Reads table from database specified by SqlString and optional parameters</summary>
+ <remarks>The table is available as ResultCollection and as DataTable</remarks>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbMultiColumnReader.ResultCollection">
+ <summary>Gets Collection with results from ReadFromDataBase()</summary>
+ <remarks>ReadFromDataBase() must be executed first</remarks>
+ <returns>A collection of collections of row data</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbMultiColumnReader.ResultStringCollection">
+ <summary>Gets Collection with results from ReadFromDataBase()</summary>
+ <remarks>ReadFromDataBase() must be executed first</remarks>
+ <returns>A collection (rows) of collections (fields) of field strings</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbOneColumnReader.ConnectionType">
+ <summary>Sets or Gets the connection type to be used for the database connection</summary>
+ <remarks>A valid connection enum has to be set befor the ReadFromDataBase()</remarks>
+ <returns>A DBMultiColReader.ConnectionConstants representing the connection type Enum</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbOneColumnReader.SqlString">
+ <summary>Sets or Gets a string contianing a SQL select statment</summary>
+ <remarks>A valid SQL string has to be set befor the ReadFromDataBase() is executed</remarks>
+ <returns>A System.String representing a SQL select statement</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbOneColumnReader.ConnectionString">
+ <summary>Sets or Gets a string contianing OLEDB SQL or ODBC connection information</summary>
+ <remarks>A valid connection string has to be set befor the ReadFromDataBase() is executed</remarks>
+ <returns>A System.String reprsenting the OLEDB connection string</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbOneColumnReader.ReadSuccess">
+ <summary>Gets Success of any action in this class</summary>
+ <remarks>A messagebox will be displayed when a action is not successfull</remarks>
+ <returns>A System.Boolean representing if action successful or not</returns>
+</member>
+<member name="M:Weers.Maarten.DbTools.DbOneColumnReader.ReadFromDataBase">
+ <summary>Reads table from database specified by SqlString</summary>
+ <remarks>The table is available as ResultCollection</remarks>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbOneColumnReader.ResultCollection">
+ <summary>Gets Collection with results from ReadFromDataBase()</summary>
+ <remarks>ReadFromDataBase() must be executed first</remarks>
+ <returns>A collection containig data from the first column specified by SqlString</returns>
+</member>
+<member name="T:Weers.Maarten.DbTools.Enums.ConnectionConstants">
+ <summary>Connection type constants for ConnectionType</summary>
+ <remarks>Can be used for setting ConnectionType</remarks>
+</member>
+<member name="T:Weers.Maarten.DbTools.SqlParam">
+ <summary>
+ Creates a Sql Parameter which can be used when setting up SQL queries
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:Weers.Maarten.DbTools.SqlParam._FieldName">
+ <summary>
+ Field name (For example: 'Description')
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:Weers.Maarten.DbTools.SqlParam._SqlDbType">
+ <summary>
+ SQL data type of parameter.
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:Weers.Maarten.DbTools.SqlParam._FieldSize">
+ <summary>
+ Field Size (for example: 10)
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="F:Weers.Maarten.DbTools.SqlParam._FieldValue">
+ <summary>
+ Field value (for example: 'Hello World')
+ </summary>
+ <remarks></remarks>
+</member>
+<member name="M:Weers.Maarten.DbTools.SqlParam.#ctor(System.String,System.Data.SqlDbType,System.Object,System.Int32)">
+ <summary>
+ Creates a Sql Parameter which can be used when setting up SQl queries
+ </summary>
+ <param name="FieldName">Name of parameter. (for example '@msg')</param>
+ <param name="SqlDbType">One of the System.Data.SqlDbType values.</param>
+ <param name="Fieldvalue">Value of parameter. (for example "Hello World" or date object)</param>
+ <param name="FieldSize">Size of field. (See definition database table)</param>
+ <remarks></remarks>
+</member>
+<member name="M:Weers.Maarten.DbTools.TaggedControlList.GetTaggedCtrls(System.Object,Microsoft.VisualBasic.Collection)">
+<summary>
+Finds all tagged controls in a collection of controls with children
+</summary>
+ <remarks>
+ Only controlles wich have a Tag propperty wich has more then 0 characters are added.
+ all controls are found also controls in panels and groupboxes etc. 
+ </remarks>
+ <param name="CtrlCollection">Object that contains controls like a form or a panel</param>
+ <param name="ResultColectionInOut">Collection to wich, all controls found, are added</param>
+</member>
+<member name="T:Weers.Maarten.DbTools.DbSearchDialog.ConnectionConstants">
+ <summary>Connection type constants for ConnectionType</summary>
+ <remarks>Can be used for setting ConnectionType</remarks>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbSearchDialog.ColumnHeaderTexts">
+ <summary>
+ Colection of Strings that are shown as column headers on the form
+ </summary>
+ <value>collection of strings</value>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbSearchDialog.ColumnWidths">
+ <summary>
+ Colection of integers to set each column to a specific width in % of the total width
+ </summary>
+ <value>collection of integers</value>
+ <remarks>Last column is automaticaly set to the remainder of 100%</remarks>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbSearchDialog.ResultRowCollection">
+ <summary>Gets of all selected cels</summary>
+ <remarks>All selected values in the datagrid</remarks>
+ <returns>A collection of rows (a colection cell values)</returns>
+</member>
+<member name="P:Weers.Maarten.DbTools.DbSearchDialog.PreselectRowNumber">
+ <summary>
+ Row number from the row to preselect when form is loaded for the first time. -1 is no preselect
+ If value is higher then the number of rows available then row 0 will be selected.
+ </summary>
+ <value>integer number -1 or 0 to number of rows available -1</value>
+</member>
+</members>
+</doc>

@@ -1,0 +1,120 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Weers.Maarten.DbTools</RootNamespace>
+    <TargetFramework>net8.0-windows8.0</TargetFramework>
+    <UseApplicationFramework>False</UseApplicationFramework>
+    <EnableVisualStyles>True</EnableVisualStyles>
+    <ImportedNamespaces>System.Data.Odbc=False,System.Data.OleDb=False,System.Data.SQLite=False,System.Data=False,System.Drawing=False,System.Windows.Forms=False,System.Windows.Forms.Design=False,System.Windows.Forms.Layout=False,Microsoft.VisualBasic=True,System=True,System.Collections=True,System.Collections.Generic=True,System.Diagnostics=True,System.Linq=True,System.Xml.Linq=True,System.Threading.Tasks=True,SimpleDbConnectorNet=True</ImportedNamespaces>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Title>Simple DbConnector including all needed NuGet Packages</Title>
+    <Description>Collection of objects to connect and execute sql queries to sql databases.</Description>
+    <Authors>Maarten Weers</Authors>
+    <Company>VDL-ETGA DigiFab</Company>
+    <PackageOutputPath>\\vdlgroep.local\etg\data\Bu_Almelo\BU Reports - Apps\9. SCM\ALM094.NUGET</PackageOutputPath>
+    <PackageIcon></PackageIcon>
+    <ApplicationIcon>Pic\DbConnector.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <RegisterForComInterop>False</RegisterForComInterop>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <RegisterForComInterop>False</RegisterForComInterop>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Pic\DbConnector.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Import Include="System.Data.Odbc" />
+    <Import Include="System.Data.OleDb" />
+    <Import Include="System.Data.SQLite" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.1" />
+    <PackageReference Include="System.Data.Common" Version="4.3.0" />
+    <PackageReference Include="System.Data.Odbc" Version="9.0.2" />
+    <PackageReference Include="System.Data.OleDb" Version="9.0.2" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
+    <PackageReference Include="System.Data.SQLite" Version="1.0.119" />
+    <PackageReference Include="System.Text.RegularExpressions" Version="4.3.1" />
+    <PackageReference Include="WindowsAPICodePack" Version="8.0.6" />
+	<Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Form\DbSearchDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Form\FilterCheckGrpDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Form\FilterComboBoxDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Form\FilterDateDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Form\FilterNumericDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Form\FilterRemoveLevelDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Form\FilterStringDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="My Project\Resources.Designer.vb">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Form\DbSearchDialog.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Form\FilterCheckGrpDialog.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Form\FilterComboBoxDialog.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Form\FilterDateDialog.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Form\FilterNumericDialog.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Form\FilterRemoveLevelDialog.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Form\FilterStringDialog.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="My Project\Resources.resx">
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Windows.Forms.Design" />
+    <Import Include="System.Windows.Forms.Layout" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Pic\DbConnector.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+</Project>

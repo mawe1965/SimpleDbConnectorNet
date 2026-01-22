@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>SimpleDbConnectorNet</id>
+    <version>1.0.0</version>
+    <title>Simple DbConnector including all needed NuGet Packages</title>
+    <authors>Maarten Weers</authors>
+    <description>Collection of objects to connect and execute sql queries to sql databases.</description>
+    <repository type="git" />
+    <dependencies>
+      <group targetFramework="net8.0-windows8.0">
+        <dependency id="Microsoft.Data.SqlClient" version="6.0.1" exclude="Build,Analyzers" />
+        <dependency id="System.Data.Common" version="4.3.0" exclude="Build,Analyzers" />
+        <dependency id="System.Data.Odbc" version="9.0.2" exclude="Build,Analyzers" />
+        <dependency id="System.Data.OleDb" version="9.0.2" exclude="Build,Analyzers" />
+        <dependency id="System.Data.SQLite" version="1.0.119" exclude="Build,Analyzers" />
+        <dependency id="System.Data.SqlClient" version="4.9.0" exclude="Build,Analyzers" />
+        <dependency id="System.Text.RegularExpressions" version="4.3.1" exclude="Build,Analyzers" />
+        <dependency id="WindowsAPICodePack" version="8.0.6" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <contentFiles>
+      <files include="any/net8.0-windows8.0/Pic/DbConnector.ico" buildAction="Content" />
+    </contentFiles>
+  </metadata>
+  <files>
+    <file src="C:\Users\weers_m\source\repos\SimpleDbConnectorNet\bin\Debug\net8.0-windows8.0\SimpleDbConnectorNet.runtimeconfig.json" target="lib\net8.0-windows8.0\SimpleDbConnectorNet.runtimeconfig.json" />
+    <file src="C:\Users\weers_m\source\repos\SimpleDbConnectorNet\bin\Debug\net8.0-windows8.0\SimpleDbConnectorNet.dll" target="lib\net8.0-windows8.0\SimpleDbConnectorNet.dll" />
+    <file src="C:\Users\weers_m\source\repos\SimpleDbConnectorNet\bin\Debug\net8.0-windows8.0\SimpleDbConnectorNet.xml" target="lib\net8.0-windows8.0\SimpleDbConnectorNet.xml" />
+    <file src="C:\Users\weers_m\source\repos\SimpleDbConnectorNet\Pic\DbConnector.ico" target="content\Pic\DbConnector.ico" />
+    <file src="C:\Users\weers_m\source\repos\SimpleDbConnectorNet\Pic\DbConnector.ico" target="contentFiles\any\net8.0-windows8.0\Pic\DbConnector.ico" />
+    <file src="C:\Users\weers_m\source\repos\SimpleDbConnectorNet\Pic\DbConnector.png" target="\Pic\DbConnector.png" />
+  </files>
+</package>
